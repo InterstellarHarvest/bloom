@@ -1,13 +1,10 @@
-// BLOOM — assemble the GitHub Pages site (BLOOM-031): the production game's static files, copied as they are, nothing built.
-// docs/PORTABLE_RUNTIME_v1.md §Pages. Used by .github/workflows/pages.yml and by tools/portable-runtime-check.js (which serves the
-// result under a /bloom/ project subpath, as https://<owner>.github.io/bloom/ will).
+// BLOOM — assemble the GitHub Pages site: the production game's static files, copied as they are, nothing built.
+// Used by .github/workflows/pages.yml.
 //
 //   node tools/build-pages-site.mjs [outDir]          (default: _site, gitignored; replaced each time)
 //
-// The site is the served (HTTP) production path — (BLOOM-033) the ONE production document, the root index.html, and the content /
-// planets / resources it loads by RELATIVE URLs — so the same game runs at / and under any subpath. No server code, no generated bundle
-// (the portable runtime in dist/ is for file:// copies only), no developer pages (demos/demo-run.html is a developer harness since
-// BLOOM-033; the demos/main-menu.html alias with it), docs, tools or evidence. Node built-ins only.
+// The site is the root index.html and the content / planets / resources it loads by RELATIVE URLs, so the same game runs at / and
+// under any subpath. dist/portable/ is left out: it is only for double-clicked (file://) copies. Node built-ins only.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

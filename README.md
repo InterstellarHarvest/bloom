@@ -1,7 +1,5 @@
 # Strange Bloom · Unknown Soils
 
-![Strange Bloom · Unknown Soils: the title screen](docs/screenshots/title.png)
-
 **Evolve one plant. Survive a strange world. Make it bloom.**
 
 You land on an unknown planet with a single pioneer plant. Here the ground is frozen solid. Over there it's parched,
@@ -27,7 +25,6 @@ None of them is the "easy" one. A specialist thrives where it fits and struggles
 
 ## Choose your world
 
-![The Destination Survey: nine candidate worlds sorted into Favorable, Precarious and Extreme](docs/screenshots/destination-survey.png)
 
 Then comes the **Destination Survey**: a sector of nine planets, each one a real globe you can spin and
 study before you commit. They're sorted by how much of the land *your* plant could live on the moment it lands:
@@ -49,7 +46,6 @@ exactly the planet you chose. Don't like this sector? Scan a new one.
 
 ## Read the land
 
-![Planet View: regions labelled by whether your plant can grow there, with Temperature, Water, Soil and Hazard for the selected region](docs/screenshots/planet-view.png)
 
 Every region on the map tells you whether your plant can live there, and if it can't, **exactly why**. Each region is graded on
 four conditions:
@@ -62,7 +58,6 @@ everything else.
 
 ## Change the plant, or change the planet
 
-![Adapt: upgrade your plant's tolerance to hazard, water, temperature and soil](docs/screenshots/adapt.png)
 
 Biomass buys three kinds of upgrade:
 
@@ -72,7 +67,6 @@ Biomass buys three kinds of upgrade:
 - **Terraform** changes *the planet*: warm or cool the sky, add or remove rain. One purchase reshapes every region at once,
   including the ones that were already working for you.
 
-![Terraform: warm, cool, humidify or dry the sky of the whole planet](docs/screenshots/terraform.png)
 
 You can also steer individual colonies: pick what each one focuses on, or spend Biomass to strengthen one for good.
 
@@ -131,50 +125,19 @@ Then choose **Expedition**, **Challenges** or **Training**. The whole game runs 
 - Gameplay needs a window at least 1024 pixels wide. The menus also work on a phone, but the game itself doesn't.
 - There's no sound, no difficulty setting and no unlocks or scores. Runs aren't saved: a reload returns to the title.
 
-## For developers
+## What's in this repository
 
-Develop against the source over HTTP (ES modules, module workers), from the repository root:
+Only what the game needs to run:
+
+- `index.html`: the game. Open it.
+- `content/`, `planets/`, `resources/`: the game's code, data and art.
+- `dist/portable/`: a prebuilt copy of the game's modules, so a double-clicked `index.html` works without a server.
+- `tools/build-pages-site.mjs` and `.github/workflows/pages.yml`: publish the game to GitHub Pages on every push to `main`.
+
+To run it from a local server instead of double-clicking, from the repository root:
 
 ```sh
 python3 -m http.server 8767        # then open http://localhost:8767/
 ```
 
-A double-clicked copy runs a **generated portable runtime** (`dist/portable/`, built from the same source; never edit it by hand).
-After changing a module it contains, rebuild and commit it: `npm --prefix tools ci` once, then `npm --prefix tools run build:portable`
-([`docs/PORTABLE_RUNTIME_v1.md`](docs/PORTABLE_RUNTIME_v1.md)). Players never need Node or npm.
-
-The whole game is one application, `index.html`. `demos/demo-run.html` is a developer harness only (direct runs, scenarios, the
-historical engineering shell for regression suites); players never see it ([`docs/SINGLE_DOCUMENT_APP_v1.md`](docs/SINGLE_DOCUMENT_APP_v1.md)).
-
-**Plant species.** All four species are released on their accepted art and EXPEDITION always opens Choose Plant Species (`?species=1` is
-ignored); the harness takes `demos/demo-run.html?…&species=<id>` ([`docs/SPECIES_SYSTEM_v1.md`](docs/SPECIES_SYSTEM_v1.md)).
-
-**Challenges.** CHALLENGES plays one prevalidated procedural planet from a generated seed bank (`content/challenge-seed-banks.js`,
-[`docs/CHALLENGES_SYSTEM_v1.md`](docs/CHALLENGES_SYSTEM_v1.md)). A change to the generator, archetypes, species physiology, traits, engine rules,
-scenarios, Challenge recipes or the validator makes the bank stale and the game refuses it: rebuild with
-`node tools/build-challenge-seed-bank.mjs --per-archetype 160 --workers 8` and commit it with the change (checklist:
-[`docs/DEVELOPMENT_NOTES.md`](docs/DEVELOPMENT_NOTES.md) § "Change checklist — Challenge seed banks").
-
-**What's decided and what's next:** [`docs/PRODUCT_DIRECTION_CURRENT.md`](docs/PRODUCT_DIRECTION_CURRENT.md) is the current product-direction
-record; [`docs/RELEASE_STATE_v1.md`](docs/RELEASE_STATE_v1.md) is the canonical inventory of what the released game is
-(modes, species, Challenges, rules, seed banks, offline behaviour, browsers, known limitations). The game's one visual language — the shared
-tokens in `resources/ui/bloom-theme.css`, light for gameplay, dark for the planning screens — is described in
-[`docs/VISUAL_SYSTEM_v1.md`](docs/VISUAL_SYSTEM_v1.md).
-
-How the game was built, its design, architecture, test suites and release history live in the docs:
-
-- [`docs/RELEASE_STATE_v1.md`](docs/RELEASE_STATE_v1.md): **what the released game is** (BLOOM-037).
-- [`docs/PRODUCT_DIRECTION_CURRENT.md`](docs/PRODUCT_DIRECTION_CURRENT.md): **the current product decisions and roadmap** (this wins over
-  older documents about the current direction).
-- [`GAME_BIBLE.md`](GAME_BIBLE.md): the broad design bible.
-- [`docs/SINGLE_DOCUMENT_APP_v1.md`](docs/SINGLE_DOCUMENT_APP_v1.md): the production architecture: one document, GameSession, the developer harness.
-- [`docs/RELEASE_CANDIDATE_v1.md`](docs/RELEASE_CANDIDATE_v1.md): the BLOOM-030 release candidate (milestone-era: player flow, developer
-  URLs). Its pressure mechanics — Dying World, Native Competition, Volatile Climate — are now the released Challenges' scenarios.
-- [`docs/PORTABLE_RUNTIME_v1.md`](docs/PORTABLE_RUNTIME_v1.md): how one game runs from a double-clicked file and from GitHub Pages
-  (the portable build, the Pages workflow and its one-time setting).
-- [`docs/DEVELOPMENT_NOTES.md`](docs/DEVELOPMENT_NOTES.md): the full development log, QA and architecture notes (formerly this README).
-
-## Credits
-
-Design, worlds, simulation and code by the BLOOM project team. Twelve hand-painted expedition vistas by the project's owner.
-Planet globes are drawn with [Three.js](https://threejs.org/) (MIT).
+Development tooling, design documents and test suites were removed on 2026-12-20. They are still in the git history before that date.

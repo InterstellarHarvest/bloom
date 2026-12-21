@@ -1,4 +1,4 @@
-# STRANGE BLOOM · UNKNOWN SOILS — publish the production game to GitHub Pages (BLOOM-031; docs/PORTABLE_RUNTIME_v1.md).
+# STRANGE BLOOM · UNKNOWN SOILS — publish the production game to GitHub Pages.
 # Static only: the game's own files, copied as they are by tools/build-pages-site.mjs (Node built-ins; no npm install, no build, no
 # server code, no analytics). Official GitHub Pages actions only. Served at https://<owner>.github.io/bloom/ — every game URL is
 # relative, so the project subpath needs no configuration.
